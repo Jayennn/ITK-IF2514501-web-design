@@ -1,51 +1,109 @@
 <script setup lang="ts">
 import { motion } from "motion-v";
+import { computed, ref, watch } from "vue";
 import AsyncImage from "@/components/ui/AsyncImage.vue";
 import Button from "@/components/ui/Button.vue";
-import { formatIdr } from "@/lib/format";
-import { cardHover, cardSpring, staggerItem } from "@/lib/motion";
+import { cardLift, cardSpring, staggerItem } from "@/lib/motion";
 
-defineProps<{
-  slug: string;
-  name: string;
-  image: string;
-  imageAlt: string;
-  price: number;
+const props = defineProps<{
+  images: readonly string[];
+  title: string;
+  badge?: string;
+  imageAlt?: string;
+  detailHref?: string;
+  onViewDetails?: () => void;
 }>();
+
+const activeIndex = ref(0);
+
+watch(
+  () => props.images.length,
+  (length) => {
+    if (activeIndex.value >= length) activeIndex.value = 0;
+  },
+);
+
+const imageAltFor = (index: number) => {
+  const base = props.imageAlt || props.title;
+  return props.images.length > 1
+    ? `${base} (${index + 1}/${props.images.length})`
+    : base;
+};
+
+const hasMultipleImages = computed(() => props.images.length > 1);
 </script>
 
 <template>
   <motion.article
-    class="media-zoom relative flex min-h-56 items-center justify-between overflow-hidden rounded-xl bg-primary p-4"
+    class="flex w-full max-w-[320px] flex-col rounded-[28px] bg-white p-4 shadow-sm shadow-ink/10"
     :variants="staggerItem"
-    :while-hover="cardHover"
+    :while-hover="cardLift"
     :transition="cardSpring"
   >
-    <div class="flex flex-col items-start justify-center gap-8 text-white">
-      <div class="flex flex-col gap-1">
-        <h3 class="text-3xl font-medium leading-[1.2] tracking-[-0.96px]">
-          {{ name }}
-        </h3>
-        <!-- <p class="text-lg font-medium text-cream">{{ formatIdr(price) }}</p> -->
-      </div>
-      <Button
-        as="router-link"
-        variant="white"
-        size="md"
-        :to="`/products/${slug}`"
-        class="w-full"
+    <section
+      class="media-zoom relative aspect-square overflow-hidden rounded-[20px] bg-neutral"
+      aria-roledescription="carousel"
+      :aria-label="`${title} images`"
+    >
+      <div
+        class="flex size-full transition-transform duration-500 ease-snappy"
+        :style="{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }"
       >
-        <span class="text-base font-medium leading-[1.85] tracking-[-0.64px]"
-          >Lihat Detail</span
-        >
+        <AsyncImage
+          v-for="(image, index) in images"
+          :key="`${image}-${index}`"
+          :src="image"
+          :alt="imageAltFor(index)"
+          class="size-full shrink-0 object-cover"
+        />
+      </div>
+
+      <!-- <span
+        v-if="badge"
+        class="absolute left-3 top-3 z-10 rounded-full bg-cream/85 px-3 py-1 text-xs font-semibold tracking-tight text-ink shadow-sm backdrop-blur-sm"
+      >
+        {{ badge }}
+      </span> -->
+
+      <div
+        v-if="hasMultipleImages"
+        class="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-1.5"
+      >
+        <button
+          v-for="(image, index) in images"
+          :key="`dot-${image}-${index}`"
+          type="button"
+          class="size-2 rounded-full ring-1 ring-ink/15 transition-colors duration-200 ease-snappy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+          :class="
+            index === activeIndex
+              ? 'bg-cream hover:bg-cream'
+              : 'bg-ink/35 hover:bg-cream/70'
+          "
+          :aria-label="`Show image ${index + 1} of ${images.length}`"
+          :aria-current="index === activeIndex ? 'true' : undefined"
+          @click="activeIndex = index"
+        />
+      </div>
+    </section>
+
+    <div class="mt-4">
+      <h3 class="text-xl font-medium leading-snug tracking-tight text-primary">
+        {{ title }}
+      </h3>
+    </div>
+
+    <div class="mt-4">
+      <Button
+        v-if="onViewDetails"
+        type="button"
+        class="w-full"
+        @click="onViewDetails"
+      >
+        View Details
+      </Button>
+      <Button v-else as="router-link" :to="detailHref" class="w-full">
+        View Details
       </Button>
     </div>
-    <AsyncImage
-      :src="image"
-      :alt="imageAlt"
-      width="200"
-      height="200"
-      class="translate-x-20 object-cover"
-    />
   </motion.article>
 </template>

@@ -14,6 +14,36 @@ export type Product = {
 
 export const PRODUCTS: Product[] = [
   {
+    slug: "jam-weker",
+    name: "Jam Weker Bambu",
+    category: "Perabot Rumah",
+    image: "/images/product-alarm-clock.webp",
+    imageAlt: "Jam weker dengan bodi bambu bernuansa alami",
+    price: 500000,
+    availability: "ready",
+    description:
+      "Hadirkan ketenangan nuansa alami di meja nakas Anda. Dengan bodi bambu pilihan yang hangat dan desain minimalis, jam weker ini membantu Anda memulai pagi tepat waktu tanpa perlu bergantung pada layar ponsel. Serat bambunya yang unik menjadikannya aksen dekoratif yang estetik untuk kamar tidur maupun ruang kerja.",
+    detail:
+      "Dibuat dari bambu olahan yang dihaluskan dengan rapi untuk menonjolkan serat alaminya. Dilengkapi mesin jam yang presisi serta tombol pengaturan alarm yang praktis digunakan sehari-hari.",
+    features: [
+      "Bodi dari bambu pilihan dengan serat alami yang unik",
+      "Desain minimalis yang hangat untuk berbagai gaya interior",
+      "Mesin sweep movement yang halus dan tidak berisik saat tidur",
+      "Dering alarm jernih untuk membantu bangun tepat waktu",
+    ],
+    specifications: [
+      { label: "Bahan utama", value: "Bambu olahan (laminasi) & kaca bening" },
+      { label: "Dimensi", value: "10 cm x 10 cm x 4,5 cm (estimasi)" },
+      { label: "Berat", value: "250 gram (estimasi)" },
+      { label: "Mekanisme", value: "Analog quartz (silent sweep)" },
+      { label: "Sumber daya", value: "1x baterai AA (belum termasuk)" },
+      {
+        label: "Penggunaan",
+        value: "Kamar tidur, meja kerja, dekorasi ruangan",
+      },
+    ],
+  },
+  {
     slug: "keranjang-bambu-mini",
     name: "Keranjang Bambu Mini",
     category: "Kerajinan Lokal",
