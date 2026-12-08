@@ -35,7 +35,7 @@ const hasMultipleImages = computed(() => props.images.length > 1);
 
 <template>
   <motion.article
-    class="flex w-full max-w-[320px] flex-col rounded-[28px] bg-white p-4 shadow-sm shadow-ink/10"
+    class="flex w-full flex-col rounded-lg bg-white p-4 shadow-sm shadow-ink/10"
     :variants="staggerItem"
     :while-hover="cardLift"
     :transition="cardSpring"
