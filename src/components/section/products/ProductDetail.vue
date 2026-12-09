@@ -66,7 +66,7 @@ defineProps<{
 
       <ProductSpecifications :specifications="product.specifications" />
 
-      <Button as="a" href="#contact" class="h-12">
+      <Button as="a" href="https://wa.me/6281346661239" class="h-12">
         Hubungi Pengelola untuk Pemesanan
       </Button>
     </div>
